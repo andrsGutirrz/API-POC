@@ -1,6 +1,9 @@
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
 pytz==2023.3
+launchdarkly-server-sdk==9.12.3
+python-dotenv==1.0.0
+ldclient-py==6.9.1
 
 # Testing dependencies
 pytest==7.4.3

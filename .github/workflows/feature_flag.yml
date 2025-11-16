@@ -1,0 +1,35 @@
+name: Feature Flag
+
+on:
+  workflow_dispatch:
+    inputs:
+      feature_flag:
+        description: 'Select a feature flag to manage'
+        required: true
+        type: choice
+        options:
+          - verbose_logs
+          - 'feature-flag-2'
+          - 'feature-flag-3'
+      status:
+        description: 'Set feature flag status'
+        required: true
+        type: choice
+        options:
+          - 'On'
+          - 'Off'
+
+jobs:
+  manage_feature_flag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print feature flag action
+        run: |
+          echo "========================================="
+          echo "Feature Flag Management Action"
+          echo "========================================="
+          echo "Feature Flag: ${{ inputs.feature_flag }}"
+          echo "Status: ${{ inputs.status }}"
+          echo "Action: Setting feature flag '${{ inputs.feature_flag }}' to ${{ inputs.status }}"
+          echo "========================================="
+
